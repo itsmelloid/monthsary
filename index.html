@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Monthsary 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --pink: #f472b6;
+    --hot: #ec4899;
+    --deep: #be185d;
+    --blush: #fce7f3;
+    --rose: #fb7185;
+    --lavender: #e879f9;
+    --cream: #fff5f7;
+  }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: #fce7f3;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Ctext y='16' font-size='16'%3E💗%3C/text%3E%3C/svg%3E"), auto;
+  }
+
+  /* ===== PAGES ===== */
+  .page {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.8s ease;
+  }
+  .page.active {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  /* ===== FLOATING HEARTS BACKGROUND ===== */
+  .hearts-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .heart-float {
+    position: absolute;
+    font-size: 1.2rem;
+    animation: floatUp linear infinite;
+    opacity: 0.3;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.4; }
+    90% { opacity: 0.3; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* ===== PAGE 1 - INTRO ===== */
+  #page1 {
+    background: radial-gradient(ellipse 80% 70% at 50% 50%, #f9a8d4 0%, #e879f9 40%, #be185d 100%);
+    z-index: 1;
+  }
+  .p1-glow {
+    position: absolute;
+    width: 380px; height: 380px;
+    background: radial-gradient(circle, rgba(255,182,193,0.6) 0%, rgba(249,168,212,0.3) 50%, transparent 70%);
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+  }
+  .p1-heart {
+    font-size: 5rem;
+    animation: heartbeat 1.2s ease-in-out infinite;
+    z-index: 2;
+    filter: drop-shadow(0 0 20px rgba(255,100,150,0.8));
+  }
+  @keyframes heartbeat {
+    0%,100% { transform: scale(1); }
+    14% { transform: scale(1.15); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.1); }
+    70% { transform: scale(1); }
+  }
+  .p1-date {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.5rem;
+    color: white;
+    text-shadow: 0 2px 15px rgba(190,24,93,0.5);
+    z-index: 2;
+    margin-top: 0.5rem;
+    letter-spacing: 0.05em;
+  }
+  .p1-sub {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.85);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    z-index: 2;
+    margin-top: 0.3rem;
+  }
+  .btn-start {
+    margin-top: 2.5rem;
+    z-index: 2;
+    background: white;
+    color: var(--deep);
+    border: none;
+    padding: 0.9rem 2.5rem;
+    border-radius: 50px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.4rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 30px rgba(190,24,93,0.4);
+    transition: all 0.3s;
+    letter-spacing: 0.02em;
+  }
+  .btn-start:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 15px 40px rgba(190,24,93,0.5);
+  }
+  .btn-start:active { transform: scale(0.97); }
+
+  /* ===== PAGE 2 - YOU HAVE MAIL ===== */
+  #page2 {
+    background: linear-gradient(135deg, #fda4af 0%, #f472b6 35%, #ec4899 65%, #db2777 100%);
+    z-index: 1;
+  }
+  .mail-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.8rem;
+    color: white;
+    text-shadow: 0 3px 20px rgba(120,0,60,0.4);
+    z-index: 2;
+    margin-bottom: 1.5rem;
+    animation: wobble 3s ease-in-out infinite;
+  }
+  @keyframes wobble {
+    0%,100% { transform: rotate(-2deg); }
+    50% { transform: rotate(2deg); }
+  }
+  .envelope-closed {
+    width: 220px; height: 160px;
+    position: relative;
+    z-index: 2;
+    cursor: pointer;
+    animation: float 3s ease-in-out infinite;
+    transition: transform 0.3s;
+  }
+  .envelope-closed:hover { transform: scale(1.05) translateY(-5px); }
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  .env-body {
+    width: 100%; height: 100%;
+    background: linear-gradient(160deg, #c2185b 0%, #880e4f 100%);
+    border-radius: 4px 4px 10px 10px;
+    position: relative;
+    box-shadow: 0 15px 40px rgba(136,14,79,0.4), inset 0 1px 0 rgba(255,255,255,0.2);
+  }
+  .env-flap {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 0;
+    border-left: 110px solid transparent;
+    border-right: 110px solid transparent;
+    border-top: 80px solid #ad1457;
+    filter: drop-shadow(0 3px 5px rgba(0,0,0,0.2));
+  }
+  .env-triangle-left {
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 0;
+    border-bottom: 80px solid #9c0045;
+    border-right: 110px solid transparent;
+  }
+  .env-triangle-right {
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 0; height: 0;
+    border-bottom: 80px solid #9c0045;
+    border-left: 110px solid transparent;
+  }
+  .env-heart {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 2rem;
+    animation: heartbeat 1.2s ease-in-out infinite;
+    z-index: 3;
+  }
+  .p2-hearts {
+    position: absolute;
+    font-size: 2.5rem;
+  }
+  .p2-h1 { top: 15%; left: 10%; animation: floatBounce 2.5s ease-in-out infinite; }
+  .p2-h2 { top: 20%; right: 8%; font-size: 3rem; animation: floatBounce 3s ease-in-out infinite 0.5s; }
+  .p2-h3 { bottom: 25%; left: 12%; font-size: 2rem; animation: floatBounce 2s ease-in-out infinite 1s; }
+  .p2-h4 { bottom: 20%; right: 15%; font-size: 3.5rem; color: rgba(255,255,255,0.6); animation: floatBounce 2.8s ease-in-out infinite 0.3s; }
+  @keyframes floatBounce {
+    0%,100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-15px) scale(1.1); }
+  }
+  .p2-tap {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.2rem;
+    color: rgba(255,255,255,0.9);
+    margin-top: 1.5rem;
+    z-index: 2;
+    animation: blink 1.5s ease-in-out infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+  /* ===== PAGE 3 - ENVELOPE OPEN ===== */
+  #page3 {
+    background: linear-gradient(135deg, #fda4af 0%, #f472b6 50%, #db2777 100%);
+    z-index: 1;
+  }
+  .envelope-open {
+    width: 260px;
+    position: relative;
+    z-index: 2;
+    cursor: pointer;
+  }
+  .env-open-body {
+    width: 260px; height: 180px;
+    background: linear-gradient(160deg, #c2185b 0%, #880e4f 100%);
+    border-radius: 4px 4px 12px 12px;
+    box-shadow: 0 20px 50px rgba(136,14,79,0.4);
+    position: relative;
+  }
+  .env-open-flap {
+    position: absolute;
+    top: -75px; left: 0;
+    width: 100%;
+    height: 0;
+    border-left: 130px solid transparent;
+    border-right: 130px solid transparent;
+    border-top: 80px solid #ad1457;
+    transform-origin: top center;
+    transition: transform 1s ease;
+    z-index: 5;
+  }
+  .env-open-flap.opened {
+    transform: rotateX(180deg);
+  }
+  .letter-preview {
+    position: absolute;
+    top: -60px; left: 20px; right: 20px;
+    background: white;
+    border-radius: 4px;
+    padding: 1rem;
+    box-shadow: 0 -5px 20px rgba(0,0,0,0.15);
+    text-align: center;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.1rem;
+    color: var(--deep);
+    line-height: 1.5;
+    transform: translateY(80px);
+    transition: transform 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 4;
+  }
+  .letter-preview.slide-up {
+    transform: translateY(0);
+  }
+  .letter-preview .stamp {
+    position: absolute;
+    top: 8px; right: 8px;
+    font-size: 1.5rem;
+  }
+  .env-tl { position: absolute; bottom: 0; left: 0; width: 0; height: 0; border-bottom: 90px solid #9c0045; border-right: 130px solid transparent; }
+  .env-tr { position: absolute; bottom: 0; right: 0; width: 0; height: 0; border-bottom: 90px solid #9c0045; border-left: 130px solid transparent; }
+  .p3-tap { font-family: 'Dancing Script', cursive; font-size: 1.1rem; color: rgba(255,255,255,0.9); margin-top: 2rem; z-index: 2; animation: blink 1.5s ease-in-out infinite; }
+
+  /* ===== PAGE 4 - LETTER ===== */
+  #page4 {
+    background: linear-gradient(135deg, #fce7f3 0%, #fda4af 50%, #f472b6 100%);
+    z-index: 1;
+    padding: 1rem;
+  }
+  .letter-wrap {
+    background: white;
+    width: min(420px, 94vw);
+    max-height: 85vh;
+    border-radius: 8px;
+    box-shadow: 0 20px 60px rgba(190,24,93,0.25), 0 0 0 1px rgba(244,114,182,0.2);
+    overflow-y: auto;
+    z-index: 2;
+    animation: letterReveal 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    position: relative;
+  }
+  @keyframes letterReveal {
+    from { transform: scale(0.7) translateY(50px); opacity: 0; }
+    to { transform: scale(1) translateY(0); opacity: 1; }
+  }
+  .letter-wrap::-webkit-scrollbar { width: 4px; }
+  .letter-wrap::-webkit-scrollbar-track { background: #fce7f3; }
+  .letter-wrap::-webkit-scrollbar-thumb { background: var(--pink); border-radius: 2px; }
+
+  .letter-inner {
+    padding: 2rem 2rem 1.5rem;
+    background: repeating-linear-gradient(
+      white, white 27px, #fce7f3 28px
+    );
+    min-height: 100%;
+  }
+  .letter-pause {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: #fce7f3;
+    border: 1px solid #f9a8d4;
+    border-radius: 20px;
+    padding: 0.3rem 0.8rem;
+    font-size: 0.7rem;
+    color: var(--deep);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+  }
+  .letter-greeting {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.3rem;
+    color: var(--deep);
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+  .letter-body {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.88rem;
+    line-height: 1.9;
+    color: #555;
+  }
+  .letter-body p { margin-bottom: 1rem; }
+  .letter-sig {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.2rem;
+    color: var(--deep);
+    margin-top: 1rem;
+    text-align: right;
+  }
+  .letter-hearts-deco {
+    text-align: center;
+    font-size: 1.5rem;
+    margin: 0.5rem 0;
+    letter-spacing: 0.4rem;
+  }
+  .p4-btn {
+    margin-top: 1.2rem;
+    z-index: 2;
+    background: linear-gradient(135deg, var(--hot), var(--lavender));
+    color: white;
+    border: none;
+    padding: 0.8rem 2rem;
+    border-radius: 50px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.3rem;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(190,24,93,0.35);
+    transition: all 0.3s;
+  }
+  .p4-btn:hover { transform: translateY(-3px) scale(1.05); }
+
+  /* ===== PAGE 5 - FINALE ===== */
+  #page5 {
+    background: radial-gradient(ellipse at 50% 50%, #fdf2f8, #fce7f3);
+    z-index: 1;
+  }
+  .finale-wrap { z-index: 2; text-align: center; }
+  .finale-big-heart {
+    font-size: 7rem;
+    animation: heartbeat 1s ease-in-out infinite, glow 2s ease-in-out infinite;
+    display: block;
+    margin-bottom: 1rem;
+  }
+  @keyframes glow {
+    0%,100% { filter: drop-shadow(0 0 10px rgba(244,114,182,0.5)); }
+    50% { filter: drop-shadow(0 0 30px rgba(244,114,182,0.9)); }
+  }
+  .finale-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.5rem;
+    color: var(--deep);
+    margin-bottom: 0.5rem;
+  }
+  .finale-sub {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--hot);
+    margin-bottom: 2rem;
+  }
+  .confetti-heart {
+    position: absolute;
+    font-size: 1.5rem;
+    animation: confettiFall linear forwards;
+    pointer-events: none;
+  }
+  @keyframes confettiFall {
+    0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+  .restart-btn {
+    background: white;
+    border: 2px solid var(--pink);
+    color: var(--deep);
+    padding: 0.7rem 1.8rem;
+    border-radius: 50px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 5px 15px rgba(190,24,93,0.15);
+  }
+  .restart-btn:hover { background: var(--blush); transform: scale(1.05); }
+
+  /* NAV DOTS */
+  .nav-dots {
+    position: fixed;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 0.5rem;
+    z-index: 100;
+  }
+  .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(190,24,93,0.3);
+    transition: all 0.3s;
+  }
+  .dot.active {
+    background: var(--deep);
+    transform: scale(1.3);
+  }
+
+  /* PAGE TRANSITION */
+  .page-transition {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle, #f9a8d4, #ec4899);
+    z-index: 200;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .page-transition.flash { opacity: 1; }
+</style>
+</head>
+<body>
+
+<!-- Floating hearts background -->
+    
+                    <source src="song.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                
+<div class="hearts-bg" id="heartsBg"></div>
+
+
+
+<!-- Page transition flash -->
+<div class="page-transition" id="flash"></div>
+ 
+
+<!-- NAV DOTS -->
+<div class="nav-dots">
+  <div class="dot active" id="dot0"></div>
+  <div class="dot" id="dot1"></div>
+  <div class="dot" id="dot2"></div>
+  <div class="dot" id="dot3"></div>
+  <div class="dot" id="dot4"></div>
+</div>
+
+<!-- ===== PAGE 1 ===== -->
+<div class="page active" id="page1">
+  <div class="p1-glow"></div>
+  <div class="p1-heart">💗</div>
+  <div class="p1-date">11 · 01 · 2021</div>
+  <div class="p1-sub">Happy Monthsary</div>
+  <button class="btn-start" onclick="goTo(1)">Open your gift 💌</button>
+</div>
+
+<!-- ===== PAGE 2 ===== -->
+<div class="page" id="page2">
+  <span class="p2-hearts p2-h1">🩷</span>
+  <span class="p2-hearts p2-h2">❤️</span>
+  <span class="p2-hearts p2-h3">💕</span>
+  <span class="p2-hearts p2-h4">🤍</span>
+
+  <div class="mail-title">You have a mail! 💌</div>
+
+  <div class="envelope-closed" onclick="goTo(2)">
+    <div class="env-body">
+      <div class="env-flap"></div>
+      <div class="env-triangle-left"></div>
+      <div class="env-triangle-right"></div>
+      <div class="env-heart">💗</div>
+    </div>
+  </div>
+
+  <div class="p2-tap">tap the envelope to open ✨</div>
+</div>
+
+<!-- ===== PAGE 3 ===== -->
+<div class="page" id="page3">
+  <div class="envelope-open" id="envOpen" onclick="openEnvelope()">
+    <div class="letter-preview" id="letterPreview">
+      <span class="stamp">💌</span>
+      <em>To the person who<br>drives me crazy 🩷</em>
+    </div>
+    <div class="env-open-body">
+      <div class="env-open-flap" id="envFlap"></div>
+      <div class="env-tl"></div>
+      <div class="env-tr"></div>
+    </div>
+  </div>
+  <div class="p3-tap" id="p3tap">tap to open the envelope 💝</div>
+</div>
+          
+<div class="page" id="page4"> 
+  <div class="letter-wrap">
+    <div class="letter-inner">
+      <div class="letter-pause">⏸ letter for you</div>
+      <div class="letter-greeting">Happy Monthsary, my love. 💗</div>
+      <div class="letter-body">
+        <p>Another month na pud ang nilabay, og gusto ko magsugod sa sorry. Pasensya na kung nakulangan ko, kung naay mga times nga wala nako nabuhat ang akong best para nimo. I know I fell short, og nasakitan tika bisag wala nako gtuyo.</p>
+        <p>You've brought so much love, laughter, and calm sa akong world ga, and for that, I'll always be grateful.</p>
+        <p>Thank you kaayo kay nagpabilin ka, bisan sa akong mga kakulangan. Salamat sa imong pagsabot, pasensya, og gugma nga wala nagkulang. You mean so much to me, og dili ko gusto nga mawala ka tungod lang sa akong mga sayop.</p>
+        <p>Dili man ko perpekto, pero I choose you, og maningkamot ko nga mahimong mas maayo para nimo, para nato. Every month, every day, ikaw gihapon. 💕</p>
+      </div>
+      <div class="letter-hearts-deco">🩷 💗 💕 💓 🩷</div>
+      <div class="letter-sig">Forever yours,<br>lloid 🤍</div>
+    </div>
+  </div>
+  <button class="p4-btn" onclick="goTo(4)">See the finale 🎉</button>
+</div>
+
+<!-- ===== PAGE 5 ===== -->
+<div class="page" id="page5">
+  <div class="finale-wrap">
+    <span class="finale-big-heart">💗</span>
+    <div class="finale-title">Happy Monthsary!</div>
+    <div class="finale-sub">Nov 11, 2021 — the beginning of forever 🩷</div>
+    <button class="restart-btn" onclick="goTo(0)">Replay from start 🔁</button>
+  </div>
+</div>
+
+<script>
+  let currentPage = 0;
+  const pages = document.querySelectorAll('.page');
+  const dots = document.querySelectorAll('.dot');
+
+  // Generate floating hearts
+  const hb = document.getElementById('heartsBg');
+  const emojis = ['💗','💕','🩷','💓','❤️','💞','🤍','💖'];
+  for (let i = 0; i < 18; i++) {
+    const h = document.createElement('div');
+    h.className = 'heart-float';
+    h.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    h.style.left = Math.random() * 100 + 'vw';
+    h.style.fontSize = (0.8 + Math.random() * 1.5) + 'rem';
+    h.style.animationDuration = (8 + Math.random() * 12) + 's';
+    h.style.animationDelay = (-Math.random() * 15) + 's';
+    hb.appendChild(h);
+  }
+
+  function goTo(idx) {
+    const flash = document.getElementById('flash');
+    flash.classList.add('flash');
+    setTimeout(() => {
+      pages[currentPage].classList.remove('active');
+      dots[currentPage].classList.remove('active');
+      currentPage = idx;
+      pages[currentPage].classList.add('active');
+      dots[currentPage].classList.add('active');
+      flash.classList.remove('flash');
+
+      if (idx === 4) launchConfetti();
+    }, 300);
+  }
+
+  // Envelope open animation on page 3
+  let envelopeOpened = false;
+  function openEnvelope() {
+    if (envelopeOpened) { goTo(3); return; }
+    envelopeOpened = true;
+    document.getElementById('envFlap').classList.add('opened');
+    document.getElementById('letterPreview').classList.add('slide-up');
+    document.getElementById('p3tap').textContent = 'tap again to read the letter 💌';
+    document.getElementById('envOpen').onclick = () => goTo(3);
+  }
+
+  // Reset envelope when going back to page 3
+  const observer = new MutationObserver(() => {
+    if (!pages[2].classList.contains('active')) {
+      setTimeout(() => {
+        envelopeOpened = false;
+        document.getElementById('envFlap').classList.remove('opened');
+        document.getElementById('letterPreview').classList.remove('slide-up');
+        document.getElementById('p3tap').textContent = 'tap to open the envelope 💝';
+        document.getElementById('envOpen').onclick = openEnvelope;
+      }, 500);
+    }
+  });
+  observer.observe(pages[2], { attributes: true });
+
+  function launchConfetti() {
+    const hearts = ['💗','💕','🩷','💓','❤️','💖','✨','🌸'];
+    for (let i = 0; i < 40; i++) {
+      setTimeout(() => {
+        const c = document.createElement('div');
+        c.className = 'confetti-heart';
+        c.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+        c.style.left = Math.random() * 100 + 'vw';
+        c.style.fontSize = (1 + Math.random() * 2) + 'rem';
+        c.style.animationDuration = (2 + Math.random() * 3) + 's';
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 5000);
+      }, i * 80);
+    }
+  }
+
+
+
+</script>
+</body>
+</html>
